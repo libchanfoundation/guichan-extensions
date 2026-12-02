@@ -1,0 +1,102 @@
+{
+  "extensions": [
+    {
+      "id": "chemo",
+      "name": {
+        "en": "Chemotherapy",
+        "pt": "Quimioterapia"
+      },
+      "description": {
+        "en": "Automatically hides the most common cancer of Brazilian imageboards, by category and strictness level.",
+        "pt": "Oculta automaticamente o câncer mais comum dos imageboards brasileiros, por categoria e nível de seriedade."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "coincidence",
+      "name": {
+        "en": "Coincidence detector",
+        "pt": "Detector de coincidências"
+      },
+      "description": {
+        "en": "Highlights the famous (((coincidences))) in post texts using the Coincidence Detector list.",
+        "pt": "Destaca as famosas (((coincidências))) nos textos usando a lista do Coincidence Detector."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "imgsearch",
+      "name": {
+        "en": "Image search",
+        "pt": "Busca de imagens"
+      },
+      "description": {
+        "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Bing, Yandex, OnlyPepes) and attaches the chosen one.",
+        "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Bing, Yandex, OnlyPepes) e anexa a escolhida."
+      },
+      "version": "1.1.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "mlg",
+      "name": {
+        "en": "MLG mode",
+        "pt": "Modo MLG"
+      },
+      "description": {
+        "en": "Meme effects and sounds on trips, quads and weed keywords, plus a sniper shot when sending.",
+        "pt": "Efeitos e sons de meme em triplas, quadras e palavras-chave de erva, e um tiro de sniper ao enviar."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "nsfw",
+      "name": {
+        "en": "NSFW filter",
+        "pt": "Filtro de NSFW"
+      },
+      "description": {
+        "en": "Detects sensitive images with an on-device model and blurs or hides them, with a warning before showing.",
+        "pt": "Detecta imagens sensíveis com um modelo local e as desfoca ou oculta, avisando antes de mostrar."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "wikinet",
+      "name": {
+        "en": "Wikinet",
+        "pt": "Wikinet"
+      },
+      "description": {
+        "en": "Select text in a post to see a summary of the matching Wikinet entry.",
+        "pt": "Selecione um texto num post e veja um resumo do verbete correspondente na Wikinet."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    },
+    {
+      "id": "zoomer",
+      "name": {
+        "en": "Zoomer mode",
+        "pt": "Modo zoomer"
+      },
+      "description": {
+        "en": "TikTok-style vertical video feed for the catalog, thread or whole board, with likes, share, download, report, comments and poster profiles.",
+        "pt": "Feed vertical de vídeos no estilo TikTok para o catálogo, o fio ou a board inteira, com curtir, compartilhar, baixar, denunciar, comentários e perfis."
+      },
+      "version": "1.0.0",
+      "author": "libchanfoundation",
+      "repo": "https://github.com/libchanfoundation/guichan-extensions"
+    }
+  ]
+}

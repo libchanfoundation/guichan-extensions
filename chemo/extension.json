@@ -1,0 +1,101 @@
+{
+  "id": "chemo",
+  "name": {
+    "en": "Chemotherapy",
+    "pt": "Quimioterapia"
+  },
+  "description": {
+    "en": "Automatically hides the most common cancer of Brazilian imageboards, by category and strictness level.",
+    "pt": "Oculta automaticamente o câncer mais comum dos imageboards brasileiros, por categoria e nível de seriedade."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "level",
+      "type": "select",
+      "default": "normal",
+      "label": {
+        "en": "Level",
+        "pt": "Nível"
+      },
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "en": "Normal",
+            "pt": "Normal"
+          }
+        },
+        {
+          "value": "serious",
+          "label": {
+            "en": "Serious business",
+            "pt": "Serious business"
+          }
+        },
+        {
+          "value": "extreme",
+          "label": {
+            "en": "Autistically exaggerated (may hide normal threads)",
+            "pt": "Autisticamente exagerado (pode ocultar fios normais)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "categories",
+      "type": "multi",
+      "default": [
+        "lekspeak",
+        "social",
+        "lowquality"
+      ],
+      "label": {
+        "en": "Categories",
+        "pt": "Categorias"
+      },
+      "options": [
+        {
+          "value": "lekspeak",
+          "label": {
+            "en": "Leetspeak and illiteracy",
+            "pt": "Lekspeak e analfabetismo"
+          }
+        },
+        {
+          "value": "social",
+          "label": {
+            "en": "Social networks",
+            "pt": "Redes sociais"
+          }
+        },
+        {
+          "value": "lowquality",
+          "label": {
+            "en": "Low quality threads",
+            "pt": "Fios de baixa qualidade"
+          }
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "cânceres bloqueados": "cancers blocked",
+      "no catálogo": "in the catalog",
+      "nesta thread": "in this thread",
+      "no total": "in total",
+      "Lekspeak e analfabetismo": "Leetspeak and illiteracy",
+      "Redes sociais": "Social networks",
+      "Fios de baixa qualidade": "Low quality threads",
+      "O nível exagerado pode ocultar fios normais.": "The exaggerated level may hide normal threads.",
+      "e": "and"
+    }
+  }
+}

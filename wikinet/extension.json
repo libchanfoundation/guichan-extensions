@@ -1,0 +1,46 @@
+{
+  "id": "wikinet",
+  "name": {
+    "en": "Wikinet",
+    "pt": "Wikinet"
+  },
+  "description": {
+    "en": "Select text in a post to see a summary of the matching Wikinet entry.",
+    "pt": "Selecione um texto num post e veja um resumo do verbete correspondente na Wikinet."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [
+      "wikinet.pro"
+    ],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "base_url",
+      "type": "text",
+      "label": {
+        "en": "Wiki address",
+        "pt": "Endereço da wiki"
+      },
+      "default": "https://wikinet.pro"
+    },
+    {
+      "key": "results",
+      "type": "number",
+      "label": {
+        "en": "Entries to show",
+        "pt": "Verbetes a exibir"
+      },
+      "default": 2
+    }
+  ],
+  "i18n": {
+    "en": {
+      "Buscando…": "Searching…",
+      "Nada encontrado.": "Nothing found."
+    }
+  }
+}

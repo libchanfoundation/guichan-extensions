@@ -1,0 +1,56 @@
+{
+  "id": "nsfw",
+  "name": {
+    "en": "NSFW filter",
+    "pt": "Filtro de NSFW"
+  },
+  "description": {
+    "en": "Detects sensitive images with an on-device model and blurs or hides them, with a warning before showing.",
+    "pt": "Detecta imagens sensíveis com um modelo local e as desfoca ou oculta, avisando antes de mostrar."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [],
+    "pip": [
+      "nudenet"
+    ]
+  },
+  "settings": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": {
+        "en": "When detected",
+        "pt": "Ao detectar"
+      },
+      "default": "blur",
+      "options": [
+        {
+          "value": "blur",
+          "label": {
+            "en": "Blur and warn",
+            "pt": "Desfocar e avisar"
+          }
+        },
+        {
+          "value": "hide",
+          "label": {
+            "en": "Hide posts and threads",
+            "pt": "Ocultar posts e fios"
+          }
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "Verificando a imagem…": "Checking the image…",
+      "Mais opções": "More options",
+      "Voltar": "Back",
+      "Mostrar mesmo assim": "Show anyway",
+      "O filtro NSFW precisa do detector (nudenet). Reinstale a extensão para instalá-lo.": "The NSFW filter needs its detector (nudenet). Reinstall the extension to install it."
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "mlg",
+  "name": {
+    "en": "MLG mode",
+    "pt": "Modo MLG"
+  },
+  "description": {
+    "en": "Meme effects and sounds on trips, quads and weed keywords, plus a sniper shot when sending.",
+    "pt": "Efeitos e sons de meme em triplas, quadras e palavras-chave de erva, e um tiro de sniper ao enviar."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "sound",
+      "type": "bool",
+      "label": {
+        "en": "Play sounds",
+        "pt": "Tocar sons"
+      },
+      "default": true
+    },
+    {
+      "key": "sniper",
+      "type": "bool",
+      "label": {
+        "en": "Sniper shot when sending",
+        "pt": "Tiro de sniper ao enviar"
+      },
+      "default": true
+    }
+  ],
+  "i18n": {
+    "en": {}
+  }
+}

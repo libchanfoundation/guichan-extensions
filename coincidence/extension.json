@@ -1,0 +1,46 @@
+{
+  "id": "coincidence",
+  "name": {
+    "en": "Coincidence detector",
+    "pt": "Detector de coincidências"
+  },
+  "description": {
+    "en": "Highlights the famous (((coincidences))) in post texts using the Coincidence Detector list.",
+    "pt": "Destaca as famosas (((coincidências))) nos textos usando a lista do Coincidence Detector."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [
+      "coincidencedetector.com",
+      "www.coincidencedetector.com"
+    ],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "israel",
+      "type": "bool",
+      "label": {
+        "en": "Also mark \"Israel\"",
+        "pt": "Marcar também \"Israel\""
+      },
+      "default": true
+    },
+    {
+      "key": "israel_text",
+      "type": "text",
+      "label": {
+        "en": "Replacement text for Israel",
+        "pt": "Texto no lugar de Israel"
+      },
+      "default": "Our Greatest Ally"
+    }
+  ],
+  "i18n": {
+    "en": {
+      "Não foi possível baixar a lista do Coincidence Detector; só \"Israel\" será marcado.": "Could not download the Coincidence Detector list; only \"Israel\" will be marked."
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "imgsearch",
+  "name": {
+    "en": "Image search",
+    "pt": "Busca de imagens"
+  },
+  "description": {
+    "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Bing, Yandex, OnlyPepes) and attaches the chosen one.",
+    "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Bing, Yandex, OnlyPepes) e anexa a escolhida."
+  },
+  "version": "1.1.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [
+      "duckduckgo.com",
+      "external-content.duckduckgo.com",
+      "onlypepes.com",
+      "www.bing.com",
+      "th.bing.com",
+      "yandex.com",
+      "avatars.mds.yandex.net",
+      "tse1.mm.bing.net",
+      "tse2.mm.bing.net",
+      "tse3.mm.bing.net",
+      "tse4.mm.bing.net"
+    ],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "providers",
+      "type": "multi",
+      "label": {
+        "en": "Providers",
+        "pt": "Provedores"
+      },
+      "default": [
+        "duckduckgo",
+        "bing",
+        "yandex",
+        "onlypepes"
+      ],
+      "options": [
+        {
+          "value": "duckduckgo",
+          "label": {
+            "en": "DuckDuckGo",
+            "pt": "DuckDuckGo"
+          }
+        },
+        {
+          "value": "bing",
+          "label": {
+            "en": "Bing",
+            "pt": "Bing"
+          }
+        },
+        {
+          "value": "yandex",
+          "label": {
+            "en": "Yandex",
+            "pt": "Yandex"
+          }
+        },
+        {
+          "value": "onlypepes",
+          "label": {
+            "en": "OnlyPepes",
+            "pt": "OnlyPepes"
+          }
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {
+      "Internet": "Internet",
+      "Buscar imagens": "Search images",
+      "Buscar": "Search",
+      "Buscando…": "Searching…",
+      "Nada encontrado.": "Nothing found.",
+      "Não foi possível baixar essa imagem.": "Could not download this image."
+    }
+  }
+}

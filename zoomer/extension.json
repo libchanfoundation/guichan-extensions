@@ -1,0 +1,55 @@
+{
+  "id": "zoomer",
+  "name": {
+    "en": "Zoomer mode",
+    "pt": "Modo zoomer"
+  },
+  "description": {
+    "en": "TikTok-style vertical video feed for the catalog, thread or whole board, with likes, share, download, report, comments and poster profiles.",
+    "pt": "Feed vertical de vídeos no estilo TikTok para o catálogo, o fio ou a board inteira, com curtir, compartilhar, baixar, denunciar, comentários e perfis."
+  },
+  "version": "1.0.0",
+  "author": "libchanfoundation",
+  "repo": "https://github.com/libchanfoundation/guichan-extensions",
+  "permissions": {
+    "net": [],
+    "pip": []
+  },
+  "settings": [
+    {
+      "key": "order",
+      "type": "select",
+      "label": {
+        "en": "Order",
+        "pt": "Ordem"
+      },
+      "default": "old",
+      "options": [
+        {
+          "value": "old",
+          "label": {
+            "en": "Oldest first",
+            "pt": "Mais antigos primeiro"
+          }
+        },
+        {
+          "value": "new",
+          "label": {
+            "en": "Newest first",
+            "pt": "Mais recentes primeiro"
+          }
+        },
+        {
+          "value": "rand",
+          "label": {
+            "en": "Random",
+            "pt": "Aleatório"
+          }
+        }
+      ]
+    }
+  ],
+  "i18n": {
+    "en": {}
+  }
+}
