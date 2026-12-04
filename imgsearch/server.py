@@ -42,20 +42,8 @@ def search_ddg(api, q, limit):
     return out
 
 
-def search_bing(api, q, limit):
-    page = unesc(api.http_get("https://www.bing.com/images/async", params={"q": q, "first": "0", "count": "35", "adlt": "off", "qft": ""}, headers=UA))
-    out = []
-    for m in re.finditer(r'"murl":"(https?://[^"]+)".*?"turl":"(https?://[^"]+)"', page):
-        t = thumb(api, m.group(2))
-        if t:
-            out.append({"title": "", "thumb": t, "ref": {"p": "bing", "u": proxied(m.group(1))}})
-        if len(out) >= limit:
-            break
-    return out
-
-
 def search_yandex(api, q, limit):
-    page = unesc(api.http_get("https://yandex.com/images/search", params={"text": q, "isize": "any"}, headers=UA))
+    page = unesc(api.http_get("https://yandex.ru/images/search", params={"text": q, "isize": "any"}, headers=UA))
     if "captcha" in page.lower() and "img_href" not in page:
         raise ValueError("bloqueado (captcha)")
     out = []
@@ -86,7 +74,7 @@ def handle(api, name, params):
             return {"results": []}
         providers = api.settings.get("providers") or ["duckduckgo"]
         out, errors = [], []
-        for p, fn in (("duckduckgo", search_ddg), ("bing", search_bing), ("yandex", search_yandex), ("onlypepes", search_pepes)):
+        for p, fn in (("duckduckgo", search_ddg), ("yandex", search_yandex), ("onlypepes", search_pepes)):
             if p in providers:
                 try:
                     got = fn(api, q, 16)

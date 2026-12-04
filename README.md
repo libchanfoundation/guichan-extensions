@@ -21,6 +21,10 @@ guichan ships no feature code of its own: NSFW filter, Quimioterapia (auto-hide)
 - `server.py` runs with restricted builtins, an import allow-list and a pip allow-list (`nudenet`, `pillow`, `numpy`).
 - Store extensions are updated automatically; imported ones only notify, and update from the `repo` declared in their manifest after confirmation.
 
+## Quimioterapia
+
+Levels: normal, serious business, autistically exaggerated. Categories: leetspeak and illiteracy, social networks, low quality threads (OPs only), Leddit spacing, vertical videos (always on at the exaggerated level). Options: hide every post from an ID that already has a cancerous post in the same thread (on by default) and remove auto-hidden posts completely instead of collapsing them (off by default).
+
 ## Development
 
-`python build.py` scans every folder (blocking findings abort), writes `<id>/<id>.guichanextension` and regenerates `index.json`. Full API: see `SPEC.md`.
+`python build.py` scans every folder (blocking findings abort), writes `<id>/<id>.guichanextension` and regenerates `index.json`. Full API: see `SPEC.md`. Tests: `node tests/chemo.test.js`.

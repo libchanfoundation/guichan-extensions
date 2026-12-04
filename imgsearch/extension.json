@@ -5,8 +5,8 @@
     "pt": "Busca de imagens"
   },
   "description": {
-    "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Bing, Yandex, OnlyPepes) and attaches the chosen one.",
-    "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Bing, Yandex, OnlyPepes) e anexa a escolhida."
+    "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Yandex.ru, OnlyPepes) and attaches the chosen one.",
+    "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Yandex.ru, OnlyPepes) e anexa a escolhida."
   },
   "version": "1.1.0",
   "author": "libchanfoundation",
@@ -16,14 +16,8 @@
       "duckduckgo.com",
       "external-content.duckduckgo.com",
       "onlypepes.com",
-      "www.bing.com",
-      "th.bing.com",
-      "yandex.com",
-      "avatars.mds.yandex.net",
-      "tse1.mm.bing.net",
-      "tse2.mm.bing.net",
-      "tse3.mm.bing.net",
-      "tse4.mm.bing.net"
+      "yandex.ru",
+      "avatars.mds.yandex.net"
     ],
     "pip": []
   },
@@ -37,7 +31,6 @@
       },
       "default": [
         "duckduckgo",
-        "bing",
         "yandex",
         "onlypepes"
       ],
@@ -47,13 +40,6 @@
           "label": {
             "en": "DuckDuckGo",
             "pt": "DuckDuckGo"
-          }
-        },
-        {
-          "value": "bing",
-          "label": {
-            "en": "Bing",
-            "pt": "Bing"
           }
         },
         {

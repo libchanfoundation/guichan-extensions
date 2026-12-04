@@ -10,7 +10,7 @@
         "en": "Automatically hides the most common cancer of Brazilian imageboards, by category and strictness level.",
         "pt": "Oculta automaticamente o câncer mais comum dos imageboards brasileiros, por categoria e nível de seriedade."
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "libchanfoundation",
       "repo": "https://github.com/libchanfoundation/guichan-extensions"
     },
@@ -35,8 +35,8 @@
         "pt": "Busca de imagens"
       },
       "description": {
-        "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Bing, Yandex, OnlyPepes) and attaches the chosen one.",
-        "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Bing, Yandex, OnlyPepes) e anexa a escolhida."
+        "en": "Adds an Internet tab to the attach popover that searches images (DuckDuckGo, Yandex.ru, OnlyPepes) and attaches the chosen one.",
+        "pt": "Adiciona uma aba Internet ao diálogo de anexar que busca imagens (DuckDuckGo, Yandex.ru, OnlyPepes) e anexa a escolhida."
       },
       "version": "1.1.0",
       "author": "libchanfoundation",
@@ -80,7 +80,7 @@
         "en": "Select text in a post to see a summary of the matching Wikinet entry.",
         "pt": "Selecione um texto num post e veja um resumo do verbete correspondente na Wikinet."
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "libchanfoundation",
       "repo": "https://github.com/libchanfoundation/guichan-extensions"
     },

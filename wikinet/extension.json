@@ -8,7 +8,7 @@
     "en": "Select text in a post to see a summary of the matching Wikinet entry.",
     "pt": "Selecione um texto num post e veja um resumo do verbete correspondente na Wikinet."
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "libchanfoundation",
   "repo": "https://github.com/libchanfoundation/guichan-extensions",
   "permissions": {
@@ -40,7 +40,8 @@
   "i18n": {
     "en": {
       "Buscando…": "Searching…",
-      "Nada encontrado.": "Nothing found."
+      "Nada encontrado.": "Nothing found.",
+      "Falha na Wikinet:": "Wikinet failed:"
     }
   }
 }

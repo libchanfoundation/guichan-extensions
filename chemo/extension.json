@@ -8,7 +8,7 @@
     "en": "Automatically hides the most common cancer of Brazilian imageboards, by category and strictness level.",
     "pt": "Oculta automaticamente o câncer mais comum dos imageboards brasileiros, por categoria e nível de seriedade."
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "libchanfoundation",
   "repo": "https://github.com/libchanfoundation/guichan-extensions",
   "permissions": {
@@ -81,8 +81,40 @@
             "en": "Low quality threads",
             "pt": "Fios de baixa qualidade"
           }
+        },
+        {
+          "value": "leddit",
+          "label": {
+            "en": "Leddit spacing",
+            "pt": "Leddit spacing"
+          }
+        },
+        {
+          "value": "vertical",
+          "label": {
+            "en": "Vertical videos",
+            "pt": "Vídeos verticais"
+          }
         }
       ]
+    },
+    {
+      "key": "idprop",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Hide all posts from IDs with cancerous posts in the same thread",
+        "pt": "Ocultar todos os posts de IDs com posts cancerosos"
+      }
+    },
+    {
+      "key": "remove",
+      "type": "bool",
+      "default": false,
+      "label": {
+        "en": "Completely remove automatically hidden posts",
+        "pt": "Ocultar completamente posts com hide automático"
+      }
     }
   ],
   "i18n": {
@@ -95,7 +127,10 @@
       "Redes sociais": "Social networks",
       "Fios de baixa qualidade": "Low quality threads",
       "O nível exagerado pode ocultar fios normais.": "The exaggerated level may hide normal threads.",
-      "e": "and"
+      "e": "and",
+      "Leddit spacing": "Leddit spacing",
+      "Vídeos verticais": "Vertical videos",
+      "ID com posts cancerosos": "ID with cancerous posts"
     }
   }
 }

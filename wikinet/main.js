@@ -26,7 +26,7 @@ guichan.extension(function (gui) {
         b.append(a);
       });
     } catch (e) {
-      if (box === b) close();
+      if (box === b) b.replaceChildren(gui.el("span", "", gui.t("Falha na Wikinet:") + " " + String((e && e.message) || e).slice(0, 140)));
     }
   });
 });

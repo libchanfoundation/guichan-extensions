@@ -54,6 +54,7 @@ guichan.extension(function (gui) { ... });
   - `"route"`: `fn(view)` after navigation.
 - UI slots: `gui.button(slot, {icon, title, onClick})` where slot is `"thread-bar"` | `"catalog-bar"`; returns the element (host re-adds it each render).
 - `gui.attachSource({id, label, icon, render(container, ctx)})`: adds a tab in the attach popover; `ctx.attach(fileOrBlob)` adds a file to the composer and closes the popover.
+- `gui.hider(fn)`: `fn(post, ctx)` with `ctx = {view, posts}`; return a reason string to collapse the post, `{why, remove: true}` to remove it from the page, or a falsy value to keep it. `gui.note(fn)` adds a status line (`fn({scope, count, keys})`). `gui.refreshHide()` re-evaluates every post. Media items carry `dw`/`dh` (thumbnail size, 0 when the board does not report it).
 - `gui.selection(fn)`: `fn(text, rect)` called (debounced) when the user selects text inside a post body.
 - No eval, `new Function`, string timers, dynamic `import()`, `document.write`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, external URLs, `<script>` creation: the host CSP (`script-src 'self'` without unsafe-eval; `connect-src 'self'`) and the static scanner reject them.
 

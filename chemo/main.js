@@ -5,7 +5,8 @@ guichan.extension(function (gui) {
   const DEFAULT_NAMES = new Set(["", "anônimo", "anonimo", "anônima", "anonima", "anonymous", "anão", "anao"]);
   const NAME_OK = /an[ãa]o|anon|elfo|an[ôo]nim/i;
   const HOME_ROW = new Set("asdfghjklç".split(""));
-  const CATS = { lekspeak: "Lekspeak e analfabetismo", social: "Redes sociais", lowquality: "Fios de baixa qualidade" };
+  const CATS = { lekspeak: "Lekspeak e analfabetismo", social: "Redes sociais", lowquality: "Fios de baixa qualidade", leddit: "Leddit spacing", vertical: "Vídeos verticais" };
+  const PROPAGATED = "ID com posts cancerosos";
   const level = () => ({ normal: 1, serious: 2, extreme: 3 })[gui.settings.level] || 1;
   const on = (c) => (gui.settings.categories || []).includes(c);
   const cache = new Map();
@@ -18,11 +19,11 @@ guichan.extension(function (gui) {
 
   function randomWord(w) {
     if (w.length < 6) return false;
-    const letters = fold(w).split("");
-    if (/[^a-z]/.test(fold(w))) return false;
-    if (/[^aeiou]{5,}/.test(fold(w))) return true;
-    const home = letters.filter((c) => HOME_ROW.has(c) || "uiy".includes(c)).length;
-    return w.length >= 7 && home / w.length >= 0.85 && /[sdfghjkl]{2}/.test(fold(w));
+    const f = fold(w);
+    if (/[^a-z]/.test(f)) return false;
+    if (/[^aeiou]{5,}/.test(f)) return true;
+    const home = f.split("").filter((c) => HOME_ROW.has(c)).length;
+    return f.length >= 7 && home / f.length >= 0.85 && /[sdfghjkl]{3}/.test(f);
   }
 
   function nameWhy(p, lv) {
@@ -58,15 +59,30 @@ guichan.extension(function (gui) {
 
   function lekspeakWhy(p, lv) {
     const text = textOf(p); if (!text.trim()) return false;
+    const first = text.split("\n").find((l) => l.trim() && !/^\s*[<>]/.test(l));
     const lines = cleanLines(text, lv >= 3);
     if (!lines.length) return false;
-    if (/^\p{Ll}/u.test(lines[0].trim())) return true;
+    if (first && /^\p{Ll}/u.test(first.trim())) return true;
     const toks = tokens(lines);
     if (toks.some((t) => WORDS.has(t) || TOKEN_RES.some((r) => r.test(t)))) return true;
     if (PHRASES.some((r) => r.test(lines.join(" ").toLowerCase()))) return true;
     if (lv >= 2 && toks.some(randomWord)) return true;
     if (lv >= 3 && kekWhy(lines)) return true;
     return false;
+  }
+
+  function ledditWhy(p, lv) {
+    const text = textOf(p).replace(/\r/g, "").trim(); if (!text) return false;
+    if (lv >= 2 && /\n[ \t]*\n[ \t]*\n/.test(text)) return true;
+    const lines = text.split("\n");
+    for (let i = 0; i < lines.length - 2; i++) {
+      if (/^\s*[<>]/.test(lines[i]) && !lines[i + 1].trim() && lines.slice(i + 2).some((l) => l.trim())) return true;
+    }
+    return false;
+  }
+
+  function verticalWhy(p) {
+    return (p.media || []).some((m) => (m.kind === "video" || /^(mp4|webm|mov|mkv|m4v)$/.test(m.ext || "")) && m.dw > 0 && m.dh > 0 && m.dh / m.dw >= 1.3);
   }
 
   function repliesOf(p, ctx) {
@@ -76,32 +92,58 @@ guichan.extension(function (gui) {
   const isSage = (x) => String(x.email || "").toLowerCase() === "sage";
 
   function qualityWhy(p, ctx, lv) {
-    if (lv >= 2 && nameWhy(p, lv)) return true;
+    if (!p.is_op || lv < 2) return false;
+    if (nameWhy(p, lv)) return true;
     const text = textOf(p).trim();
-    if (text) {
-      if (p.is_op && lv >= 2 && !text.endsWith(".")) return true;
-      if (!p.is_op && lv >= 3 && !text.endsWith(".")) return true;
-    }
-    if (p.is_op && lv >= 2) {
-      const reps = repliesOf(p, ctx), sage = reps.filter(isSage).length, normal = reps.length - sage + (ctx.view === "thread" ? 0 : Math.max(0, p.omitted || 0));
-      if (sage > normal) return true;
-      if (lv >= 3) {
-        if (normal === 0) return true;
-        if (text && !text.includes("\n")) return true;
-      }
+    if (text && !text.endsWith(".")) return true;
+    const reps = repliesOf(p, ctx), sage = reps.filter(isSage).length, normal = reps.length - sage + (ctx.view === "thread" ? 0 : Math.max(0, p.omitted || 0));
+    if (sage > normal) return true;
+    if (lv >= 3) {
+      if (normal === 0) return true;
+      if (text && !text.includes("\n")) return true;
     }
     return false;
   }
 
+  const settingsSig = () => [level(), (gui.settings.categories || []).join(","), gui.settings.idprop !== false].join("|");
+  const threadKey = (p) => [p.site, p.board, p.thread].join("|");
+
+  function postWhy(p, lv) {
+    if (on("social") && (p.media || []).some((m) => fileWhy(m.name))) return CATS.social;
+    if (on("lekspeak") && lekspeakWhy(p, lv)) return CATS.lekspeak;
+    if (on("leddit") && ledditWhy(p, lv)) return CATS.leddit;
+    if ((on("vertical") || lv >= 3) && verticalWhy(p)) return CATS.vertical;
+    return "";
+  }
+
+  let idSig = "", idMap = new Map();
+  function badIds(ctx, lv) {
+    const posts = ctx.posts || [], last = posts.length ? posts[posts.length - 1].number : 0;
+    const sig = [ctx.view, posts.length, last, settingsSig()].join("|");
+    if (sig !== idSig) {
+      idSig = sig; idMap = new Map();
+      for (const x of posts) {
+        if (!x.poster_id || !postWhy(x, lv)) continue;
+        const k = threadKey(x); if (!idMap.has(k)) idMap.set(k, new Set());
+        idMap.get(k).add(x.poster_id);
+      }
+    }
+    return idMap;
+  }
+
   function why(p, ctx) {
-    const lv = level(), key = [p.site, p.board, p.number, lv, (gui.settings.categories || []).join(","), (p.replies || []).length, p.omitted || 0, ctx.view, ctx.view === "thread" ? ctx.posts.length : 0].join("|");
-    if (cache.has(key)) return cache.get(key);
-    let r = "";
-    if (on("social") && (p.media || []).some((m) => fileWhy(m.name))) r = CATS.social;
-    else if (on("lekspeak") && lekspeakWhy(p, lv)) r = CATS.lekspeak;
-    else if (on("lowquality") && lv >= 2 && qualityWhy(p, ctx, lv)) r = CATS.lowquality;
-    if (cache.size > 20000) cache.clear();
-    cache.set(key, r);
+    const lv = level(), key = [p.site, p.board, p.number, settingsSig(), (p.replies || []).length, p.omitted || 0, ctx.view, ctx.view === "thread" ? ctx.posts.length : 0].join("|");
+    let r = cache.get(key);
+    if (r === undefined) {
+      r = postWhy(p, lv);
+      if (!r && on("lowquality") && lv >= 2 && qualityWhy(p, ctx, lv)) r = CATS.lowquality;
+      if (cache.size > 20000) cache.clear();
+      cache.set(key, r);
+    }
+    if (!r && gui.settings.idprop !== false && p.poster_id) {
+      const set = badIds(ctx, lv).get(threadKey(p));
+      if (set && set.has(p.poster_id)) r = PROPAGATED;
+    }
     return r;
   }
 
@@ -110,7 +152,7 @@ guichan.extension(function (gui) {
     gui.call("add", { keys }).then((r) => { total = r.total; gui.refreshHide(); }).catch(() => {});
   }
 
-  gui.hider((p, ctx) => { const r = why(p, ctx); return r ? gui.t(r) : ""; });
+  gui.hider((p, ctx) => { const r = why(p, ctx); return r ? { why: gui.t(r), remove: !!gui.settings.remove } : ""; });
   gui.note((info) => {
     const fresh = info.keys.filter((k) => !pending.has(k) && !sent.has(k));
     if (fresh.length) { fresh.forEach((k) => pending.add(k)); if (!timer) timer = setTimeout(flush, 600); }

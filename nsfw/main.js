@@ -15,7 +15,12 @@ guichan.extension(function (gui) {
   function pump() {
     while (running < 3 && queue.length) {
       const thumb = queue.shift();
-      if (!thumb.isConnected) continue;
+      if (!thumb.isConnected) {
+        thumb._nsfw.tries = (thumb._nsfw.tries || 0) + 1;
+        if (thumb._nsfw.tries < 40) setTimeout(() => enqueue(thumb), 250);
+        else thumb.classList.remove("nsfw-chk");
+        continue;
+      }
       running++;
       check(thumb).finally(() => {
         running--;
@@ -29,9 +34,10 @@ guichan.extension(function (gui) {
     let result = results.get(url);
     if (!result) {
       try {
-        result = await gui.call("check", { u: url });
+        result = await Promise.race([gui.call("check", { u: url }), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 45000))]);
       } catch (e) {
-        result = { nsfw: false };
+        thumb.classList.remove("nsfw-chk");
+        return;
       }
       results.set(url, result);
     }
